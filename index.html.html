@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sairam D — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #06060e;
+    --surface: #0d0d1a;
+    --card: #111124;
+    --card2: #0f0f20;
+    --border: rgba(139,92,246,0.12);
+    --border2: rgba(139,92,246,0.28);
+    --accent: #a78bfa;
+    --accent-bright: #c4b5fd;
+    --accent2: #f472b6;
+    --accent3: #38bdf8;
+    --gold: #fbbf24;
+    --text: #f1f0ff;
+    --muted: #8b8aab;
+    --muted2: #6b6a8a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  .bg-orb {
+    position: fixed; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 0;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .bg-orb-1 { width: 520px; height: 520px; background: rgba(139,92,246,0.09); top: -120px; right: -120px; }
+  .bg-orb-2 { width: 400px; height: 400px; background: rgba(244,114,182,0.07); bottom: 5%; left: -100px; animation-delay: -4s; }
+  .bg-orb-3 { width: 300px; height: 300px; background: rgba(56,189,248,0.05); top: 40%; right: 5%; animation-delay: -8s; }
+  @keyframes drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(30px,40px) scale(1.1)} }
+
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(rgba(139,92,246,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.025) 1px,transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(6,6,14,0.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    letter-spacing: 0.15em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent-bright); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 8rem 3rem 4rem; position: relative; z-index: 1; overflow: hidden;
+  }
+  .hero-content { max-width: 860px; }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.25em; color: var(--accent); text-transform: uppercase;
+    margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before { content:''; display:inline-block; width:30px; height:1px; background:linear-gradient(90deg,transparent,var(--accent)); }
+
+  .hero-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(4.5rem, 12vw, 9rem);
+    font-weight: 800; line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+  .hero-name .line1 { display: block; color: var(--text); }
+  .hero-name .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 55%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted); line-height: 1.8;
+    max-width: 520px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+  .badge {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    padding: 0.4rem 0.9rem; border-radius: 100px;
+    border: 1px solid var(--border2); color: var(--muted);
+    letter-spacing: 0.06em; background: rgba(139,92,246,0.04); transition: all 0.3s;
+  }
+  .badge:hover { border-color: var(--accent); color: var(--accent-bright); background: rgba(139,92,246,0.1); }
+  .badge.gold { border-color: rgba(251,191,36,0.4); color: var(--gold); background: rgba(251,191,36,0.06); }
+  .badge.hi { border-color: rgba(167,139,250,0.35); color: var(--accent-bright); background: rgba(167,139,250,0.07); }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; text-decoration: none;
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.08em; font-weight: 700; border-radius: 6px; transition: all 0.3s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(167,139,250,0.32); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border2); color: var(--muted); text-decoration: none;
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.08em; border-radius: 6px; transition: all 0.3s; background: transparent;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-bright); transform: translateY(-2px); background: rgba(139,92,246,0.06); }
+
+  .hero-stats { position: absolute; right: 3rem; bottom: 4rem; display: flex; flex-direction: column; gap: 2rem; z-index: 1; }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Outfit', sans-serif; font-size: 2.75rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1;
+  }
+  .stat-label { font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--muted2); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  section { padding: 7rem 3rem; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-num {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 0.2em;
+  }
+  .section-title { font-family: 'Outfit', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; }
+  .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); margin-left: 1rem; }
+
+  .divider { width: 100%; height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1.2rem; font-size: 0.95rem; }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .skills-block { display: flex; flex-direction: column; gap: 1.75rem; }
+  .skill-group-title { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.65rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .skill-tag {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    padding: 0.3rem 0.75rem; background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; color: var(--muted); transition: all 0.25s; letter-spacing: 0.04em;
+  }
+  .skill-tag:hover { border-color: var(--accent2); color: var(--accent2); }
+  .skill-tag.accent { border-color: rgba(167,139,250,0.3); color: var(--accent-bright); background: rgba(167,139,250,0.06); }
+
+  .academic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .academic-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; transition: border-color 0.3s, transform 0.3s; }
+  .academic-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .academic-card-tag {
+    font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .academic-card-tag::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .course-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .course-list li { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); padding-bottom: 0.5rem; border-bottom: 1px solid rgba(139,92,246,0.06); }
+  .course-list li:last-child { border-bottom: none; }
+  .course-list li span { font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--accent2); }
+
+  .cgpa-banner {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(244,114,182,0.06), rgba(56,189,248,0.04));
+    border: 1px solid var(--border2); border-radius: 12px; padding: 2rem 2.5rem;
+    display: flex; align-items: center; gap: 2rem; position: relative; overflow: hidden;
+  }
+  .cgpa-num {
+    font-family: 'Outfit', sans-serif; font-size: 4.5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1;
+  }
+  .cgpa-text h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .cgpa-text p { font-size: 0.82rem; color: var(--muted); }
+
+  .project-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 2.5rem; transition: all 0.4s; position: relative; overflow: hidden; margin-bottom: 1.5rem;
+  }
+  .project-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    transform: scaleY(0); transition: transform 0.4s ease; transform-origin: bottom; border-radius: 0 2px 2px 0;
+  }
+  .project-card:hover::before { transform: scaleY(1); }
+  .project-card:hover { border-color: var(--border2); transform: translateX(6px); background: var(--card2); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; gap: 1rem; }
+  .project-num { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted2); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .project-title { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+  .project-icon { font-size: 2.5rem; opacity: 0.18; transition: opacity 0.3s; }
+  .project-card:hover .project-icon { opacity: 0.35; }
+  .project-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.8; margin-bottom: 1.25rem; }
+  .project-points { list-style: none; margin-bottom: 1.5rem; }
+  .project-points li { font-size: 0.83rem; color: var(--muted); padding: 0.35rem 0 0.35rem 1.2rem; position: relative; line-height: 1.65; border-bottom: 1px solid rgba(139,92,246,0.05); }
+  .project-points li:last-child { border-bottom: none; }
+  .project-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent2); font-size: 0.7rem; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tool-tag { font-family: 'Space Mono', monospace; font-size: 0.62rem; padding: 0.28rem 0.7rem; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.2); border-radius: 4px; color: var(--accent-bright); letter-spacing: 0.04em; }
+
+  .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .achievement-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: all 0.3s; }
+  .achievement-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .achievement-icon { font-size: 1.75rem; margin-bottom: 0.85rem; }
+  .achievement-title { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .achievement-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+  .achievement-tag { display: inline-block; margin-top: 0.85rem; font-family: 'Space Mono', monospace; font-size: 0.6rem; padding: 0.22rem 0.6rem; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.22); border-radius: 100px; color: var(--gold); letter-spacing: 0.06em; }
+
+  .contact-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; z-index: 1; }
+  .contact-inner { max-width: 1200px; margin: 0 auto; padding: 7rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .contact-heading { font-family: 'Outfit', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .contact-heading em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .contact-sub { color: var(--muted); font-size: 0.92rem; line-height: 1.75; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    text-decoration: none; color: var(--text); transition: all 0.3s; font-size: 0.85rem;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent-bright); transform: translateX(6px); background: rgba(167,139,250,0.05); }
+  .contact-link-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-link-icon.github { background: rgba(255,255,255,0.06); }
+  .contact-link-icon.linkedin { background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; font-size: 0.9rem; }
+  .contact-link-icon.email { background: rgba(167,139,250,0.12); }
+  .contact-link-label { font-family: 'Space Mono', monospace; font-size: 0.6rem; color: var(--muted2); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 0.2rem; }
+
+  footer { text-align: center; padding: 3rem; border-top: 1px solid var(--border); position: relative; z-index: 1; }
+  footer p { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted2); letter-spacing: 0.1em; }
+  footer span { color: var(--accent); }
+
+  .reveal { opacity: 1 !important; transform: none !important; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid, .academic-grid, .achievements-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+    .cgpa-banner { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<nav>
+  <div class="nav-logo">SD · 25BCE0322</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#academic">Academic</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Activities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">Academic Portfolio · VIT Vellore · 2025–26</p>
+    <h1 class="hero-name">
+      <span class="line1">Sairam</span>
+      <span class="line2">D.</span>
+    </h1>
+    <p class="hero-sub">First-year B.Tech Computer Science &amp; Engineering student at VIT Vellore — building real-world systems at the intersection of AI, data, and hardware.</p>
+    <div class="hero-badges">
+      <span class="badge hi">Python</span>
+      <span class="badge hi">C</span>
+      <span class="badge hi">C++</span>
+      <span class="badge hi">Java</span>
+      <span class="badge">Data Analysis</span>
+      <span class="badge">Computer Vision</span>
+      <span class="badge">App Development</span>
+      <span class="badge gold">✦ CGPA 10.0</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="https://github.com/Sairam1707" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/sairam-d-681255369" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10.0</div><div class="stat-label">CGPA</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Projects</div></div>
+    <div class="stat"><div class="stat-num">97.8%</div><div class="stat-label">Class X</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am <strong>Sairam D</strong>, a first-year B.Tech student in Computer Science &amp; Engineering at Vellore Institute of Technology, Vellore (Reg. No: 25BCE0322). I am passionate about building systems that solve real problems — through AI-powered applications, insightful data analysis, and hardware projects.</p>
+      <p>I secured <strong>97.8% in my Class X</strong> board exams with a centum in Mathematics, followed by <strong>97.67% in Class XII</strong> with centums in both Mathematics and Computer Science. At VIT, I carry forward this dedication with a perfect <strong>CGPA of 10.0</strong> in my first semester.</p>
+      <p>Beyond academics, I am a <strong>calisthenics athlete</strong>, an avid <strong>cricket player</strong>, and a <strong>book reader</strong> — disciplines that reinforce patience, strategy, and continuous self-improvement as an engineer.</p>
+    </div>
+    <div class="skills-block reveal">
+      <div>
+        <p class="skill-group-title">Languages</p>
+        <div class="skill-tags">
+          <span class="skill-tag accent">Python</span>
+          <span class="skill-tag accent">C</span>
+          <span class="skill-tag accent">C++</span>
+          <span class="skill-tag accent">Java</span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-title">Libraries &amp; Frameworks</p>
+        <div class="skill-tags">
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Kivy</span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-title">Tools &amp; Concepts</p>
+        <div class="skill-tags">
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Logisim</span>
+          <span class="skill-tag">Tinkercad</span>
+          <span class="skill-tag">OOP</span>
+          <span class="skill-tag">DSA</span>
+          <span class="skill-tag">Digital Logic</span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-title">Interests &amp; Exposure</p>
+        <div class="skill-tags">
+          <span class="skill-tag">App Development (Basics)</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">Data Science</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="academic">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Academic Record</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="academic-grid reveal">
+    <div class="academic-card">
+      <div class="academic-card-tag">Semester 1 — Fall 2025</div>
+      <ul class="course-list">
+        <li>Problem Solving using Python <span>BACSE101</span></li>
+        <li>Computation Structures <span>BACSE103</span></li>
+        <li>Basic Engineering <span>BAEEE101</span></li>
+        <li>Applied Chemistry <span>BACHY105</span></li>
+        <li>Multivariable Calculus &amp; Diff. Equations <span>BAMAT101</span></li>
+      </ul>
+    </div>
+    <div class="academic-card">
+      <div class="academic-card-tag">Semester 2 — Winter 2025–26</div>
+      <ul class="course-list">
+        <li>Structured &amp; OOP (C/C++) <span>BACSE104</span></li>
+        <li>Data Structures and Algorithms <span>BACSE105</span></li>
+        <li>Operating Systems <span>BACSE106</span></li>
+        <li>Engineering Physics — Quantum Mechanics <span>BAPHY105</span></li>
+        <li>Discrete Maths &amp; Linear Algebra <span>BAMAT205</span></li>
+      </ul>
+    </div>
+    <div class="cgpa-banner">
+      <div class="cgpa-num">10.0</div>
+      <div class="cgpa-text">
+        <h4>Perfect CGPA — B.Tech CSE, VIT Vellore</h4>
+        <p>Perfect score in the first semester · 2025–26</p>
+        <p style="margin-top:0.35rem;">Class X: 97.8% &nbsp;·&nbsp; Class XII: 97.67% &nbsp;·&nbsp; Centum in Mathematics &amp; Computer Science</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="project-card reveal">
+    <div class="project-header">
+      <div>
+        <p class="project-num">01 / AI-Powered Application</p>
+        <h3 class="project-title">Noctra — Real-Time Low-Light Video Enhancer</h3>
+      </div>
+      <div class="project-icon">🌙</div>
+    </div>
+    <p class="project-desc">A desktop AI application that processes low-light video streams in real time, recovering visual clarity by simultaneously brightening and denoising degraded video frames.</p>
+    <ul class="project-points">
+      <li>Captures live video frames using OpenCV and applies adaptive histogram equalisation and denoising algorithms to recover detail from underexposed footage in real time.</li>
+      <li>Built an intuitive GUI using the Kivy framework, allowing seamless control of enhancement parameters without requiring command-line interaction.</li>
+      <li>Leveraged NumPy for high-performance numerical operations on pixel arrays, ensuring low-latency frame processing even on standard hardware.</li>
+      <li>Designed to handle variable lighting conditions, suitable for surveillance footage, dashcam video, and low-light photography analysis.</li>
+    </ul>
+    <div class="project-tools">
+      <span class="tool-tag">Python</span><span class="tool-tag">OpenCV</span><span class="tool-tag">NumPy</span><span class="tool-tag">Kivy GUI</span>
+    </div>
+  </div>
+
+  <div class="project-card reveal">
+    <div class="project-header">
+      <div>
+        <p class="project-num">02 / Data Analysis</p>
+        <h3 class="project-title">Indian Monsoon Rainfall — 25-Year Climate Study (2000–2024)</h3>
+      </div>
+      <div class="project-icon">🌧️</div>
+    </div>
+    <p class="project-desc">A comprehensive data-driven research study examining the relationship between Indian monsoon rainfall patterns and key climate factors over a 25-year period.</p>
+    <ul class="project-points">
+      <li>Curated, cleaned, and pre-processed 25 years of Indian meteorological data using Pandas, handling missing values and seasonal normalisation for accurate trend analysis.</li>
+      <li>Identified statistical correlations between monsoon intensity and climate variables such as sea surface temperatures, ENSO cycles, and atmospheric pressure.</li>
+      <li>Produced time-series plots, correlation heatmaps, and regional distribution charts using Matplotlib to communicate findings clearly.</li>
+      <li>Derived actionable insights on long-term rainfall variability and climate change impacts on South Asian monsoon systems.</li>
+    </ul>
+    <div class="project-tools">
+      <span class="tool-tag">Python</span><span class="tool-tag">Pandas</span><span class="tool-tag">NumPy</span><span class="tool-tag">Matplotlib</span>
+    </div>
+  </div>
+
+  <div class="project-card reveal">
+    <div class="project-header">
+      <div>
+        <p class="project-num">03 / Environmental Analysis</p>
+        <h3 class="project-title">Hydrochemical Profiling — Groundwater Hardness Analysis</h3>
+      </div>
+      <div class="project-icon">💧</div>
+    </div>
+    <p class="project-desc">A data-driven system that profiles the chemical hardness of groundwater across regions, comparing measured values against government-approved standards to identify critical areas requiring intervention.</p>
+    <ul class="project-points">
+      <li>Aggregated regional groundwater hardness datasets, benchmarking each reading against BIS and WHO permissible limits for safe drinking water.</li>
+      <li>Implemented a filtering algorithm that automatically clusters regions with similar hardness profiles, enabling targeted geographic pattern detection.</li>
+      <li>Flagged and ranked critical regions where hardness levels exceed regulatory thresholds, providing a clear prioritisation framework for water treatment interventions.</li>
+      <li>Visualised regional hardness distributions using statistical charts, making findings accessible to non-technical stakeholders.</li>
+    </ul>
+    <div class="project-tools">
+      <span class="tool-tag">Python</span><span class="tool-tag">Pandas</span><span class="tool-tag">NumPy</span><span class="tool-tag">Matplotlib</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="achievements">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Activities &amp; Achievements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">⚡</div>
+      <h3 class="achievement-title">HackX 3.0 — IEEE Hackathon</h3>
+      <p class="achievement-desc">Participated in HackX 3.0, organised by IEEE as part of graVITas'25 — VIT's Annual Techno-Management Fest (September 2025). Collaborated with peers to design and prototype a technical solution under time pressure.</p>
+      <span class="achievement-tag">graVITas'25 · IEEE</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏋️</div>
+      <h3 class="achievement-title">Calisthenics Athlete</h3>
+      <p class="achievement-desc">Actively trains in calisthenics — a discipline demanding exceptional body control, progressive skill development, and long-term consistency. These principles of structured practice guide my approach to engineering.</p>
+      <span class="achievement-tag">Active Athlete</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏏</div>
+      <h3 class="achievement-title">Cricket</h3>
+      <p class="achievement-desc">A passionate cricket player who regularly competes in matches. Cricket sharpens strategic thinking, teamwork, and the ability to perform under pressure — qualities that translate directly into technical collaboration.</p>
+      <span class="achievement-tag">Recreational · Competitive</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">📚</div>
+      <h3 class="achievement-title">Avid Reader</h3>
+      <p class="achievement-desc">Committed to reading across genres — technology, science, philosophy, and fiction. Reading cultivates analytical thinking, intellectual curiosity, and effective written communication.</p>
+      <span class="achievement-tag">Books · Learning</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎓</div>
+      <h3 class="achievement-title">Academic Excellence</h3>
+      <p class="achievement-desc">Scored 97.8% in Class X and 97.67% in Class XII boards, achieving centum in Mathematics and Computer Science. Maintaining a perfect CGPA of 10.0 at VIT Vellore in the first semester of B.Tech.</p>
+      <span class="achievement-tag">CGPA 10.0 · Centum in Maths &amp; CS</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">💻</div>
+      <h3 class="achievement-title">App Development</h3>
+      <p class="achievement-desc">Exploring the fundamentals of mobile and desktop application development, complementing core CS coursework with practical experience building GUI-driven tools using Python and Kivy.</p>
+      <span class="achievement-tag">Python · Kivy · Ongoing</span>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <h2 class="contact-heading">Let's<br/><em>Connect.</em></h2>
+      <p class="contact-sub" style="margin-top:1rem;">First-year CS engineer at VIT Vellore, open to collaborations, projects, and learning opportunities. Feel free to reach out.</p>
+    </div>
+    <div class="contact-links reveal">
+      <a href="mailto:sairamdurai2007@gmail.com" class="contact-link">
+        <div class="contact-link-icon email">✉</div>
+        <div><span class="contact-link-label">Email</span>sairamdurai2007@gmail.com</div>
+      </a>
+      <a href="https://github.com/Sairam1707" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <div class="contact-link-icon github" style="font-family:monospace;font-weight:700;font-size:0.85rem;">GH</div>
+        <div><span class="contact-link-label">GitHub</span>github.com/Sairam1707</div>
+      </a>
+      <a href="https://www.linkedin.com/in/sairam-d-681255369" target="_blank" rel="noopener noreferrer" class="contact-link">
+        <div class="contact-link-icon linkedin">in</div>
+        <div><span class="contact-link-label">LinkedIn</span>linkedin.com/in/sairam-d-681255369</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Sairam D &nbsp;·&nbsp; 25BCE0322 &nbsp;·&nbsp; B.Tech CSE &nbsp;·&nbsp; VIT Vellore &nbsp;·&nbsp; <span>2025–26</span></p>
+</footer>
+
+</body>
+</html>
